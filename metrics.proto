@@ -1,0 +1,92 @@
+syntax = "proto3";
+
+package metrics;
+
+service MetricsService {
+  // Simple unary health check
+  rpc Health(HealthCheckRequest) returns (HealthCheckResponse);
+
+  // Unary call to fetch system info (similar to initial system-info SSE event)
+  rpc GetSystemInfo(SystemInfoRequest) returns (SystemInfo);
+
+  // Server-streaming metrics & related events
+  rpc StreamMetrics(StreamMetricsRequest) returns (stream MetricsEnvelope);
+}
+
+// ---- Requests ----
+
+message HealthCheckRequest {}
+
+message SystemInfoRequest {
+  string client_id = 1;
+}
+
+message StreamMetricsRequest {
+  string client_id = 1;
+}
+
+// ---- Common envelope & config ----
+
+message MetricsEnvelope {
+  string id = 1;
+
+  oneof payload {
+    SystemInfo system_info = 2;
+    Metric metric = 3;
+    Notification notification = 4;
+    Heartbeat heartbeat = 5;
+  }
+}
+
+message Config {
+  int32 metrics_interval_ms = 1;
+  double notification_probability = 2;
+  int32 heartbeat_interval_ms = 3;
+}
+
+// ---- System info ----
+
+message SystemInfo {
+  string message = 1;
+  string client_id = 2;
+  Config config = 3;
+}
+
+// ---- Metric ----
+
+message Metric {
+  string timestamp = 1;
+  string service = 2;
+  string region = 3;
+  MetricValues metrics = 4;
+}
+
+message MetricValues {
+  double cpu_percent = 1;
+  double memory_percent = 2;
+  double request_rate_per_sec = 3;
+  double error_rate_per_sec = 4;
+  double latency_ms_p95 = 5;
+}
+
+// ---- Notification ----
+
+message Notification {
+  string timestamp = 1;
+  string severity = 2;
+  string type = 3;
+  string message = 4;
+}
+
+// ---- Heartbeat ----
+
+message Heartbeat {
+  string timestamp = 1;
+}
+
+// ---- Health ----
+
+message HealthCheckResponse {
+  string status = 1;
+  string time = 2;
+}

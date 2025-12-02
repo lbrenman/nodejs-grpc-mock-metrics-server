@@ -1,0 +1,22 @@
+{
+  "name": "nodejs-grpc-mock-metrics-server",
+  "version": "1.0.0",
+  "description": "Node.js gRPC Mock Metrics Server (gRPC version of SSE metrics demo)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "client": "node client.js"
+  },
+  "keywords": [
+    "grpc",
+    "metrics",
+    "mock",
+    "codespaces"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.11.0",
+    "@grpc/proto-loader": "^0.7.10"
+  }
+}

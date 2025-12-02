@@ -1,0 +1,11 @@
+{
+  "name": "Node gRPC Mock Metrics Server",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm install",
+  "forwardPorts": [50051],
+  "portsAttributes": {
+    "50051": {
+      "label": "gRPC Metrics Server"
+    }
+  }
+}
